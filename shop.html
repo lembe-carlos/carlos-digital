@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Boutique - CARLOS SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/shop.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-text">CARLOS SHOP</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">🏠 Accueil</a>
+    <a href="shop.html" class="active">🛒 Boutique</a>
+    <a href="suivi_commandes.html">📦 Commandes</a>
+    <a href="admin.html">⚙️ Admin</a>
+  
+    <button class="btn btn-secondary" onclick="toggleCart()" style="position:relative;">
+      🛒 Panier
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <!-- HERO -->
+  <div class="hero">
+    <h1>🛒 Boutique de pièces auto</h1>
+    <p>Découvrez notre sélection de pièces détachées et accessoires automobiles de qualité</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all')">Tous</button>
+    <button class="filter-btn" onclick="filterProducts('Freinage')">Freinage</button>
+    <button class="filter-btn" onclick="filterProducts('Lubrifiants')">Lubrifiants</button>
+    <button class="filter-btn" onclick="filterProducts('Filtration')">Filtration</button>
+    <button class="filter-btn" onclick="filterProducts('Électrique')">Électrique</button>
+    <button class="filter-btn" onclick="filterProducts('Accessoires')">Accessoires</button>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products-grid" id="productsGrid"></div>
+</main>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2 class="cart-title">🛒 Mon Panier</h2>
+    <button class="close-cart" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-total" id="cartTotal"></div>
+  <button class="btn btn-primary" onclick="checkout()">
+    ✓ Valider la commande
+  </button>
+</div>
+
+<script src="js/shop.js"></script>
+
+</body>
+</html>

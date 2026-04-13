@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Finaliser la commande - CARLOS SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/checkout.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-text">CARLOS SHOP</span>
+  </a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <div id="checkoutForm">
+    <h1 style="font-size:2.2rem; font-weight:700; color:var(--accent); margin-bottom:8px;">
+      🛒 Finaliser votre commande
+    </h1>
+    <p style="color:var(--text-muted); margin-bottom:32px;">
+      Complétez vos informations pour valider votre commande
+    </p>
+
+    <div class="checkout-container">
+      <!-- LEFT COLUMN - FORM -->
+      <div>
+        <!-- CONTACT INFO -->
+        <div class="section">
+          <h2 class="section-title">📋 Informations de contact</h2>
+          <form id="orderForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Prénom <span class="required">*</span></label>
+                <input type="text" class="form-input" id="firstName" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nom <span class="required">*</span></label>
+                <input type="text" class="form-input" id="lastName" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email <span class="required">*</span></label>
+              <input type="email" class="form-input" id="email" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Téléphone <span class="required">*</span></label>
+              <input type="tel" class="form-input" id="phone" required placeholder="+237 6XX XXX XXX">
+            </div>
+          </form>
+        </div>
+
+        <!-- DELIVERY INFO -->
+        <div class="section" style="margin-top:24px;">
+          <h2 class="section-title">🚚 Adresse de livraison</h2>
+          
+          <div class="form-group">
+            <label class="form-label">Adresse complète <span class="required">*</span></label>
+            <input type="text" class="form-input" id="address" required placeholder="Numéro, rue">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ville <span class="required">*</span></label>
+              <input type="text" class="form-input" id="city" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Code postal</label>
+              <input type="text" class="form-input" id="postal">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Quartier / Zone</label>
+            <input type="text" class="form-input" id="district">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Instructions de livraison (optionnel)</label>
+            <textarea class="form-textarea" id="deliveryNotes" rows="3" placeholder="Étage, code d'accès, point de repère..."></textarea>
+          </div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="section" style="margin-top:24px;">
+          <h2 class="section-title">💳 Mode de paiement</h2>
+          
+          <div class="form-group">
+            <label class="form-label">Choisissez votre mode de paiement <span class="required">*</span></label>
+            <div class="radio-group">
+              <div class="radio-option">
+                <input type="radio" name="payment" id="paymentCash" value="cash" checked>
+                <label for="paymentCash" class="radio-label">
+                  💵 Paiement à la livraison
+                </label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="payment" id="paymentMobile" value="mobile">
+                <label for="paymentMobile" class="radio-label">
+                  📱 Mobile Money
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="mobileMoneyInfo" style="display:none; margin-top:16px; padding:16px; background:var(--bg); border-radius:8px;">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label">Opérateur</label>
+              <select class="form-select" id="mobileOperator">
+                <option value="">Sélectionner...</option>
+                <option value="orange">Orange Money</option>
+                <option value="mtn">MTN Mobile Money</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Numéro Mobile Money</label>
+              <input type="tel" class="form-input" id="mobileNumber" placeholder="+237 6XX XXX XXX">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN - ORDER SUMMARY -->
+      <div>
+        <div class="section" style="position:sticky; top:84px;">
+          <h2 class="section-title">📦 Récapitulatif</h2>
+          
+          <div id="orderItems"></div>
+          
+          <div class="divider"></div>
+          
+          <div id="orderSummary"></div>
+          
+          <button class="btn btn-primary" onclick="placeOrder()">
+            ✓ Confirmer la commande
+          </button>
+          <a href="shop.html" class="btn btn-secondary">
+            ← Retour à la boutique
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MESSAGE (hidden by default) -->
+  <div id="successMessage" class="success-message">
+    <div class="success-icon">✅</div>
+    <h1 class="success-title">Commande confirmée !</h1>
+    <p class="success-text">
+      Merci pour votre commande. Vous recevrez un email de confirmation sous peu.
+    </p>
+    <div class="order-number">
+      Commande N° <span id="orderNumberDisplay"></span>
+    </div>
+    <div style="max-width:500px; margin:0 auto;">
+      <a href="suivi_commandes.html" class="btn btn-primary">
+        📦 Suivre ma commande
+      </a>
+      <a href="shop.html" class="btn btn-secondary">
+        🛒 Continuer mes achats
+      </a>
+    </div>
+  </div>
+</main>
+
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

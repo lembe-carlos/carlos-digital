@@ -1,0 +1,30 @@
+{
+  "name": "carlos-shop",
+  "version": "1.0.0",
+  "description": "Boutique en ligne moderne pour pièces automobiles et formations",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "npx http-server -p 8000 -o",
+    "serve": "npx http-server -p 8000",
+    "extract": "python3 extract_assets.py"
+  },
+  "keywords": [
+    "ecommerce",
+    "shop",
+    "automobile",
+    "training",
+    "cart",
+    "reservation"
+  ],
+  "author": "CARLOS SHOP Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/votre-username/carlos-shop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/votre-username/carlos-shop/issues"
+  },
+  "homepage": "https://github.com/votre-username/carlos-shop#readme"
+}

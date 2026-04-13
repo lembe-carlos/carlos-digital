@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Suivi des Commandes - CARLOS SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/suivi_commandes.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-text">CARLOS SHOP</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html"home">Accueil</span></a>
+    <a href="#" class="active">📦 <span data-i18n="orders">Commandes</span></a>
+    <a href="admin.html">⚙️ <span data-i18n="admin">Admin</span></a>
+  </div>
+  <select class="lang-select" id="langSelect" onchange="changeLang(this.value)">
+    <option value="fr">🇫🇷 FR</option>
+    <option value="en">🇬🇧 EN</option>
+    
+  </select>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>📦 <span data-i18n="track_orders">Suivi des Commandes</span></h1>
+    <p data-i18n="track_desc">Suivez l'état de vos commandes en temps réel</p>
+  </div>
+
+  <!-- SEARCH SECTION -->
+  <div class="search-section">
+    <h2>🔍 <span data-i18n="search_order">Rechercher une commande</span></h2>
+    <form class="search-form" onsubmit="searchOrder(event)">
+      <input type="text" 
+             class="search-input" 
+             id="orderSearch" 
+             placeholder="Numéro de commande ou email..."
+             data-i18n-placeholder="order_placeholder">
+      <button type="submit" class="btn btn-primary">
+        <span data-i18n="search">Rechercher</span>
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="resetSearch()">
+        <span data-i18n="reset">Réinitialiser</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- ORDERS GRID -->
+  <div class="orders-grid" id="ordersGrid">
+    <!-- Orders will be rendered here -->
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="empty-icon">📭</div>
+    <h3 class="empty-title" data-i18n="no_orders">Aucune commande trouvée</h3>
+    <p class="empty-desc" data-i18n="no_orders_desc">Vos commandes apparaîtront ici une fois que vous aurez effectué un achat.</p>
+    <a href="index.html" class="btn btn-primary" style="margin-top:20px;">
+      <span data-i18n="start_shopping">Commencer vos achats</span>
+    </a>
+  </div>
+</div>
+
+<!-- ORDER DETAILS MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeOrderModal()">×</button>
+    <h2 class="modal-title" id="modalTitle">Détails de la commande</h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/suivi_commandes.js"></script>
+</body>
+</html>
